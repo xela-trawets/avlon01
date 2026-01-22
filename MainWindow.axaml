@@ -1,0 +1,30 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:avlon01.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="avlon01.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="LoadingImages">
+  <StackPanel>
+    <Label >Welcome to Avalonia in MAUI</Label>
+    <Label >Controls</Label>
+    <Label >Buttons</Label>
+    <Button HorizontalAlignment="Center" Click="Button_OnClick">Calculate</Button>
+    <TextBlock>
+      <Run FontWeight="Bold">Status:</Run>
+      <Run Name="DropState" />
+    </TextBlock>
+    <TextBlock>
+      <Run FontWeight="Bold">State:</Run>
+      <Run Name="DragState" />
+    </TextBlock>
+    <Grid ColumnDefinitions="*,*,*" RenderOptions.BitmapInterpolationMode="HighQuality">
+      <Image Grid.Column="0" Source="Assets/abstract.jpg" MaxWidth="300" />
+      <Image Grid.Column="1" Name="ImageOnClick" Source="{Binding ImageFromBinding}" MaxWidth="300" />
+      <Image Grid.Column="2" Source="{Binding ImageFromWebsite}" MaxWidth="300" />
+    </Grid>
+  </StackPanel>
+</Window>
+
